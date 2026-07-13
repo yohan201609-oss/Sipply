@@ -1,0 +1,27 @@
+{
+  "name": "sipply",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n web,api -c cyan,magenta \"npm run dev:web\" \"npm run dev:api\"",
+    "dev:web": "npm run dev -w @sipply/web",
+    "dev:api": "npm run start:dev -w @sipply/api",
+    "build": "npm run db:generate && npm run build -w @sipply/database && npm run build -w @sipply/api && npm run build -w @sipply/web",
+    "build:web": "npm run build -w @sipply/web",
+    "build:api": "npm run build -w @sipply/api",
+    "db:generate": "cross-env NODE_TLS_REJECT_UNAUTHORIZED=0 npm run prisma:generate -w @sipply/database",
+    "db:migrate": "cross-env NODE_TLS_REJECT_UNAUTHORIZED=0 npm run prisma:migrate -w @sipply/database",
+    "db:studio": "cross-env NODE_TLS_REJECT_UNAUTHORIZED=0 npm run prisma:studio -w @sipply/database",
+    "lint": "npm run lint -w @sipply/web && npm run lint -w @sipply/api"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3"
+  }
+}

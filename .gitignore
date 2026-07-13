@@ -1,0 +1,16 @@
+node_modules
+dist
+.next
+out
+.turbo
+.env
+.env.local
+.env.*.local
+*.log
+coverage
+.DS_Store
+.idea
+.vscode
+*.tsbuildinfo
+apps/api/dist
+packages/database/dist
